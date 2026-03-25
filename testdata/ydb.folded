@@ -1,0 +1,32 @@
+# YDB application profile — simulated collapsed stacks
+# Represents a typical Go service using YDB SDK
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteQuery;ydb.Do;ydb.do;ydb.(*Session).Execute;ydb.(*Session).executeDataQuery;table.(*client).Do;grpc.(*ClientConn).Invoke;grpc.(*csAttempt).sendMsg;transport.(*http2Client).Write 250
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteQuery;ydb.Do;ydb.do;ydb.(*Session).Execute;ydb.(*Session).executeDataQuery;table.(*client).Do;grpc.(*ClientConn).Invoke;grpc.(*csAttempt).recvMsg;transport.(*http2Client).Read 180
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteQuery;ydb.Do;ydb.do;ydb.(*Session).Execute;ydb.(*Session).executeDataQuery;table.(*client).Do;ydb.(*Session).parseResult;ydb.(*scanner).scan;ydb.(*scanner).readColumn 120
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteQuery;ydb.Do;ydb.do;ydb.(*Session).Execute;ydb.(*Session).executeDataQuery;ydb.(*Session).buildQuery;yql.(*Builder).Build 60
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteQuery;ydb.Do;ydb.do;ydb.(*Session).Execute;ydb.(*Session).executeDataQuery;ydb.(*Session).txControl 10
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteQuery;ydb.Do;ydb.do;ydb.retry;ydb.(*Retryer).retry;backoff.Wait 45
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteScan;ydb.Do;ydb.do;ydb.(*Session).StreamExecuteScanQuery;table.(*client).StreamExecuteScanQuery;grpc.(*ClientConn).NewStream;transport.(*http2Client).NewStream 200
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteScan;ydb.Do;ydb.do;ydb.(*Session).StreamExecuteScanQuery;table.(*client).StreamExecuteScanQuery;grpc.(*clientStream).RecvMsg;transport.(*http2Client).Read 300
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteScan;ydb.Do;ydb.do;ydb.(*Session).StreamExecuteScanQuery;ydb.(*streamResult).scan;ydb.(*scanner).readColumn 90
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.ExecuteScan;ydb.Do;ydb.do;ydb.(*Session).StreamExecuteScanQuery;ydb.(*streamResult).nextPart;grpc.(*clientStream).RecvMsg 70
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.HandleScheme;ydb.Do;ydb.do;ydb.(*Session).DescribeTable;scheme.(*Client).DescribeTable;grpc.(*ClientConn).Invoke 40
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;api.HandleScheme;ydb.Do;ydb.do;ydb.(*Session).DescribeTable;scheme.(*Client).ListDirectory;grpc.(*ClientConn).Invoke 25
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;middleware.Logger;log.Printf;fmt.Fprintf 30
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;middleware.Auth;auth.ValidateToken;crypto.(*rsa).Verify 35
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;server.handleConn;handler.ServeHTTP;middleware.Metrics;prometheus.InstrumentHandler 15
+main;runtime.main;main.main;app.Run;server.Start;server.acceptLoop;net.(*TCPListener).Accept;net.(*netFD).accept;poll.(*FD).Accept;syscall.Accept4 150
+main;runtime.main;main.main;app.Run;server.Start;connPool.maintain;ydb.(*Pool).Get;ydb.(*Pool).createSession;ydb.(*driver).Call;grpc.(*ClientConn).Invoke 35
+main;runtime.main;main.main;app.Run;server.Start;connPool.maintain;ydb.(*Pool).Get;ydb.(*Pool).keepAlive;ydb.(*Session).KeepAlive;grpc.(*ClientConn).Invoke 20
+main;runtime.main;main.main;app.Run;server.Start;connPool.cleanup;ydb.(*Pool).Close;ydb.(*Session).Close;grpc.(*ClientConn).Close 15
+main;runtime.main;main.main;app.Run;server.Start;metrics.collect;prometheus.(*Registry).Gather 20
+main;runtime.main;main.main;app.Run;server.Start;metrics.collect;prometheus.(*Registry).Gather;runtime.ReadMemStats 12
+runtime.gcBgMarkWorker;runtime.gcDrain;runtime.scanobject;runtime.greyobject 80
+runtime.gcBgMarkWorker;runtime.gcDrain;runtime.scanobject 40
+runtime.gcBgMarkWorker;runtime.gcDrain;runtime.markrootSpans 25
+runtime.gcBgMarkWorker;runtime.gcDrain;runtime.markrootFreeGStacks 10
+runtime.mcall;runtime.schedule;runtime.findRunnable;runtime.netpoll;syscall.EpollWait 200
+runtime.mcall;runtime.schedule;runtime.findRunnable;runtime.runqsteal 30
+runtime.mcall;runtime.schedule;runtime.findRunnable;runtime.checkTimers 15
+runtime.mcall;runtime.park_m;runtime.schedule;runtime.findRunnable;runtime.stopm;runtime.notesleep;runtime.futexsleep;syscall.Futex 80
+runtime.mstart;runtime.mstart1;runtime.sysmon;runtime.usleep 50

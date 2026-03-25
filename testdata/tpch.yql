@@ -1,0 +1,49 @@
+SELECT
+    p_type,
+    grp,
+    COUNT(*) AS cnt,
+    SUM(l.l_extendedprice * (1 - l.l_discount)) AS revenue
+FROM (
+    SELECT *
+    FROM AS_TABLE(
+        ListMap(ListFromRange(1, 1000000), ($i) -> {
+            RETURN <|
+                l_orderkey: $i % 100000,
+                l_partkey: $i % 10000,
+                l_suppkey: $i % 1000,
+                l_quantity: CAST($i % 50 AS Double),
+                l_extendedprice: CAST($i % 1000 AS Double),
+                l_discount: CAST(($i % 10) / 100.0 AS Double)
+            |>;
+        })
+    )
+) AS l
+JOIN (
+    SELECT *
+    FROM AS_TABLE(
+        ListMap(ListFromRange(1, 100000), ($i) -> {
+            RETURN <|
+                o_orderkey: $i
+            |>;
+        })
+    )
+) AS o
+ON l.l_orderkey = o.o_orderkey
+JOIN (
+    SELECT *
+    FROM AS_TABLE(
+        ListMap(ListFromRange(1, 10000), ($i) -> {
+            RETURN <|
+                p_partkey: $i,
+                p_type: CAST($i % 5 AS Utf8)
+            |>;
+        })
+    )
+) AS p
+ON l.l_partkey = p.p_partkey
+GROUP BY
+    p.p_type AS p_type,
+    l.l_suppkey % 10 AS grp
+ORDER BY
+    revenue DESC
+LIMIT 20;
